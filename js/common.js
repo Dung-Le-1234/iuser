@@ -29,14 +29,49 @@ const iUser = {
     return `${this.formatNumber(Math.round(value), 0)} đ`;
   },
 
+  formatNumericInput(rawValue) {
+    if (rawValue === null || rawValue === undefined) return "";
+    let str = String(rawValue).trim();
+    if (!str) return "";
+
+    // Hỗ trợ trường hợp dán số định dạng dấu chấm hàng nghìn (vd: 15.000.000)
+    if (/^-?\d{1,3}(\.\d{3})+$/.test(str)) {
+      str = str.replace(/\./g, "");
+    }
+
+    const isNegative = str.startsWith("-");
+    const cleaned = str.replace(/,/g, "").replace(/[^\d.]/g, "");
+    if (!cleaned) return isNegative ? "-" : "";
+
+    const dotIndex = cleaned.indexOf(".");
+    let intPart = dotIndex >= 0 ? cleaned.slice(0, dotIndex) : cleaned;
+    const decPart =
+      dotIndex >= 0 ? cleaned.slice(dotIndex + 1).replace(/\./g, "") : "";
+
+    if (intPart.length > 1) {
+      intPart = intPart.replace(/^0+/, "") || "0";
+    }
+    if (!intPart && dotIndex >= 0) {
+      intPart = "0";
+    }
+
+    const formattedInt = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const prefix = isNegative ? "-" : "";
+
+    if (dotIndex >= 0) {
+      return `${prefix}${formattedInt}.${decPart}`;
+    }
+    return `${prefix}${formattedInt}`;
+  },
+
   parseInput(rawValue) {
     if (typeof rawValue === "number") return isNaN(rawValue) ? 0 : rawValue;
     if (!rawValue) return 0;
     const str = String(rawValue).trim();
-    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(str)) {
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(str)) {
       return parseFloat(str.replace(/\./g, "").replace(",", ".")) || 0;
     }
-    const cleaned = str.replace(/,/g, ".").replace(/[^\d.-]/g, "");
+    const cleaned = str.replace(/,/g, "").replace(/[^\d.-]/g, "");
     const parsed = parseFloat(cleaned);
     return isNaN(parsed) ? 0 : parsed;
   },
@@ -182,16 +217,18 @@ const iUser = {
         </div>`;
     }
 
+    const formattedDefault = this.formatNumericInput(field.defaultValue);
     return `
       <div class="form-group">
         <label for="${id}">${this.escapeHtml(field.label)}</label>
         <input
           type="text"
           inputmode="decimal"
+          data-numeric-input="1"
           id="${id}"
           name="${this.escapeHtml(field.name)}"
           class="form-control"
-          value="${this.escapeHtml(field.defaultValue)}"
+          value="${this.escapeHtml(formattedDefault)}"
         />
         ${hint}
       </div>`;
@@ -275,6 +312,51 @@ const iUser = {
     const addRowBtn = document.getElementById("addRowBtn");
     const resetBtn = document.getElementById("resetToolBtn");
 
+    // Xử lý phím Backspace khi con trỏ nằm ngay sau dấu phẩy ngăn nghìn
+    form.addEventListener("keydown", (e) => {
+      const input = e.target;
+      if (!input || input.getAttribute("data-numeric-input") !== "1") return;
+      if (
+        e.key === "Backspace" &&
+        input.selectionStart === input.selectionEnd
+      ) {
+        const pos = input.selectionStart;
+        if (pos > 0 && input.value[pos - 1] === ",") {
+          input.setSelectionRange(pos - 1, pos - 1);
+        }
+      }
+    });
+
+    // Tự động định dạng dấu phẩy hàng nghìn khi nhập và giữ nguyên vị trí con trỏ
+    form.addEventListener("input", (e) => {
+      const input = e.target;
+      if (!input || input.getAttribute("data-numeric-input") !== "1") return;
+
+      const oldVal = input.value;
+      const cursorPos = input.selectionStart ?? oldVal.length;
+      const significantBeforeCursor = oldVal
+        .slice(0, cursorPos)
+        .replace(/[^0-9.-]/g, "").length;
+
+      const formattedVal = this.formatNumericInput(oldVal);
+      if (formattedVal === oldVal) return;
+
+      input.value = formattedVal;
+
+      let newCursorPos = 0;
+      let counted = 0;
+      while (
+        newCursorPos < formattedVal.length &&
+        counted < significantBeforeCursor
+      ) {
+        if (/[0-9.-]/.test(formattedVal[newCursorPos])) {
+          counted++;
+        }
+        newCursorPos++;
+      }
+      input.setSelectionRange(newCursorPos, newCursorPos);
+    });
+
     const hideOutput = () => {
       resultBox.classList.add("hidden");
       resultBox.hidden = true;
@@ -299,19 +381,23 @@ const iUser = {
       rowEl.innerHTML =
         cols
           .map((col) => {
-            const val =
+            const rawVal =
               rowData[col.key] !== undefined
                 ? rowData[col.key]
                 : col.defaultValue || "";
+            const displayVal = col.numeric
+              ? this.formatNumericInput(rawVal)
+              : rawVal;
             return `<input
               type="text"
               inputmode="${col.numeric ? "decimal" : "text"}"
+              ${col.numeric ? 'data-numeric-input="1"' : ""}
               data-col-key="${this.escapeHtml(col.key)}"
               data-col-numeric="${col.numeric ? "1" : "0"}"
               placeholder="${this.escapeHtml(col.placeholder)}"
               aria-label="${this.escapeHtml(col.placeholder)}"
               class="form-control"
-              value="${this.escapeHtml(val)}"
+              value="${this.escapeHtml(displayVal)}"
             />`;
           })
           .join("") +
