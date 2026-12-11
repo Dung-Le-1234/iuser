@@ -1,0 +1,167 @@
+```html
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Không tìm thấy trang (404) – iUser</title>
+    <link rel="stylesheet" href="/iuser/css/style.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .not-found-card {
+        max-width: 620px;
+        margin: 28px auto;
+        padding: 32px 24px;
+        background: #ffffff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 16px;
+        text-align: center;
+      }
+      .not-found-code {
+        display: inline-block;
+        padding: 4px 14px;
+        border-radius: 999px;
+        background-color: #ecfccb;
+        color: #4d7c0f;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+      }
+      .not-found-title {
+        margin: 0 0 10px;
+        font-size: 1.5rem;
+        color: #0f172a;
+      }
+      .not-found-desc {
+        margin: 0 0 22px;
+        color: #475569;
+        font-size: 0.98rem;
+        line-height: 1.6;
+      }
+      .not-found-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a
+            href="/iuser/index.html"
+            class="brand"
+            data-local-href="index.html"
+          >
+            <span class="brand-logo">iU</span>
+            <span class="brand-text">
+              <span class="brand-name">iUser</span>
+              <span class="brand-tagline">Tự kiểm tra số liệu cá nhân</span>
+            </span>
+          </a>
+          <span class="privacy-pill"
+            ><span class="privacy-dot" aria-hidden="true"></span>Không lưu dữ
+            liệu</span
+          >
+        </div>
+        <nav class="top-nav" aria-label="Điều hướng chủ đề">
+          <a href="/iuser/index.html" data-local-href="index.html">Phổ biến</a>
+          <a
+            href="/iuser/suckhoe/index.html"
+            data-local-href="suckhoe/index.html"
+            >Sức Khỏe</a
+          >
+          <a
+            href="/iuser/doisong/index.html"
+            data-local-href="doisong/index.html"
+            >Đời Sống</a
+          >
+          <a
+            href="/iuser/taichinh/index.html"
+            data-local-href="taichinh/index.html"
+            >Tài Chính</a
+          >
+          <a href="/iuser/hoctap/index.html" data-local-href="hoctap/index.html"
+            >Học Tập</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="not-found-card">
+          <span class="not-found-code">Lỗi 404</span>
+          <h1 class="not-found-title">Không tìm thấy trang hoặc công cụ này</h1>
+          <p class="not-found-desc">
+            Đường dẫn bạn truy cập có thể đã thay đổi hoặc nhập thiếu ký tự. Bạn
+            có thể quay về trang chủ hoặc chọn trực tiếp một trong 4 chuyên mục
+            bên dưới:
+          </p>
+          <div class="not-found-links">
+            <a
+              href="/iuser/index.html"
+              data-local-href="index.html"
+              class="btn-primary"
+              style="text-decoration: none"
+              >Về trang chủ Phổ biến</a
+            >
+            <a
+              href="/iuser/suckhoe/index.html"
+              data-local-href="suckhoe/index.html"
+              class="btn-secondary"
+              style="text-decoration: none"
+              >Sức Khỏe</a
+            >
+            <a
+              href="/iuser/doisong/index.html"
+              data-local-href="doisong/index.html"
+              class="btn-secondary"
+              style="text-decoration: none"
+              >Đời Sống</a
+            >
+            <a
+              href="/iuser/taichinh/index.html"
+              data-local-href="taichinh/index.html"
+              class="btn-secondary"
+              style="text-decoration: none"
+              >Tài Chính</a
+            >
+            <a
+              href="/iuser/hoctap/index.html"
+              data-local-href="hoctap/index.html"
+              class="btn-secondary"
+              style="text-decoration: none"
+              >Học Tập</a
+            >
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-note">
+          iUser • Mọi phép tính chạy ngay trên thiết bị của bạn.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        if (
+          window.location.protocol === "file:" ||
+          !window.location.pathname.startsWith("/iuser")
+        ) {
+          document
+            .querySelectorAll("a[data-local-href]")
+            .forEach(function (el) {
+              el.setAttribute("href", el.getAttribute("data-local-href"));
+            });
+        }
+      })();
+    </script>
+  </body>
+</html>
