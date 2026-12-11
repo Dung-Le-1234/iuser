@@ -254,8 +254,8 @@ const iUser = {
           <button type="button" id="resetToolBtn" class="btn-secondary">Đặt lại số mẫu</button>
         </div>
 
-        <div id="toolResultBox" class="result-highlight" aria-live="polite"></div>
-        <div id="toolAdviceBox" class="advice-box" aria-live="polite"></div>
+        <div id="toolResultBox" class="result-highlight hidden" hidden aria-live="polite"></div>
+        <div id="toolAdviceBox" class="advice-box hidden" hidden aria-live="polite"></div>
       </form>
 
       <section class="info-block">
@@ -264,8 +264,7 @@ const iUser = {
       </section>
 
       <div class="meta-source">
-        <strong>Nguồn công thức / ngưỡng tham chiếu:</strong> ${this.escapeHtml(tool.source)}<br />
-        <strong>Ngày kiểm tra gần nhất:</strong> ${this.escapeHtml(tool.checkedDate)} • Mọi phép tính chạy ngay trên thiết bị của bạn.
+        <strong>Nguồn công thức / ngưỡng tham chiếu:</strong> ${this.escapeHtml(tool.source)}
       </div>
     `;
 
@@ -275,6 +274,20 @@ const iUser = {
     const rowsContainer = document.getElementById("dynamicRowsContainer");
     const addRowBtn = document.getElementById("addRowBtn");
     const resetBtn = document.getElementById("resetToolBtn");
+
+    const hideOutput = () => {
+      resultBox.classList.add("hidden");
+      resultBox.hidden = true;
+      adviceBox.classList.add("hidden");
+      adviceBox.hidden = true;
+    };
+
+    const showOutput = () => {
+      resultBox.classList.remove("hidden");
+      resultBox.hidden = false;
+      adviceBox.classList.remove("hidden");
+      adviceBox.hidden = false;
+    };
 
     const addDynamicRow = (rowData = {}) => {
       if (!rowsContainer || !tool.rowsConfig) return;
@@ -307,7 +320,6 @@ const iUser = {
       rowEl.querySelector(".btn-row-remove").addEventListener("click", () => {
         if (rowsContainer.children.length > 1) {
           rowEl.remove();
-          computeAndRender();
         }
       });
 
@@ -382,13 +394,14 @@ const iUser = {
           ${adviceItems.map((item) => `<li>${this.escapeHtml(item)}</li>`).join("")}
         </ul>
       `;
+
+      showOutput();
     };
 
     if (tool.rowsConfig) {
       seedRows();
       addRowBtn.addEventListener("click", () => {
         addDynamicRow();
-        computeAndRender();
       });
     }
 
@@ -397,16 +410,11 @@ const iUser = {
       computeAndRender();
     });
 
-    form.addEventListener("input", computeAndRender);
-    form.addEventListener("change", computeAndRender);
-
     resetBtn.addEventListener("click", () => {
       form.reset();
       if (tool.rowsConfig) seedRows();
-      computeAndRender();
+      hideOutput();
     });
-
-    computeAndRender();
   },
 };
 
