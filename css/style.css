@@ -852,3 +852,140 @@ main {
     padding: 16px;
   }
 }
+
+/* Ẩn nhãn hỗ trợ trình đọc màn hình (label "Tìm công cụ") */
+.sr-only,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Đảm bảo ô tìm kiếm trang chủ luôn gọn và đồng bộ chiều cao */
+#toolSearchInput {
+  width: 100%;
+  max-width: 560px;
+  height: 46px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.96rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: var(--bg-page);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+#toolSearchInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(101, 163, 13, 0.14);
+}
+
+/* Thanh danh mục nhanh bên dưới ô tìm kiếm ở trang chủ */
+.hero nav,
+.hero-card > div:has(> a),
+.topic-pills,
+.category-pills,
+.topic-tabs,
+.category-tabs,
+.filter-pills,
+.hero-topics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--bg-subtle);
+}
+
+.hero nav a,
+.hero-card > div:has(> a) a,
+.topic-pills a,
+.category-pills a,
+.topic-tabs a,
+.category-tabs a,
+.filter-pills a,
+.hero-topics a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-color);
+  background: var(--bg-page);
+  color: var(--text-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.hero nav a:hover,
+.hero-card > div:has(> a) a:hover,
+.topic-pills a:hover,
+.category-pills a:hover,
+.topic-tabs a:hover,
+.category-tabs a:hover,
+.filter-pills a:hover,
+.hero-topics a:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+.hero nav a.active,
+.hero nav a[aria-current="page"],
+.hero-card > div:has(> a) a.active,
+.topic-pills a.active,
+.category-pills a.active,
+.topic-tabs a.active,
+.category-tabs a.active,
+.filter-pills a.active,
+.hero-topics a.active {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .hero nav,
+  .hero-card > div:has(> a),
+  .topic-pills,
+  .category-pills,
+  .topic-tabs,
+  .category-tabs,
+  .filter-pills,
+  .hero-topics {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .hero nav::-webkit-scrollbar,
+  .hero-card > div:has(> a)::-webkit-scrollbar,
+  .topic-pills::-webkit-scrollbar,
+  .category-pills::-webkit-scrollbar,
+  .topic-tabs::-webkit-scrollbar,
+  .category-tabs::-webkit-scrollbar,
+  .filter-pills::-webkit-scrollbar,
+  .hero-topics::-webkit-scrollbar {
+    display: none;
+  }
+}
