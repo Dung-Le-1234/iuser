@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Công cụ Sức Khỏe – iUser</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="../index.html" class="brand"
+            ><span class="brand-logo">iU</span
+            ><span class="brand-text"
+              ><span class="brand-name">iUser</span
+              ><span class="brand-tagline"
+                >Tự kiểm tra số liệu cá nhân</span
+              ></span
+            ></a
+          >
+          <span class="privacy-pill"
+            ><span class="privacy-dot" aria-hidden="true"></span>Không lưu dữ
+            liệu</span
+          >
+        </div>
+        <nav class="top-nav" aria-label="Điều hướng chủ đề">
+          <a href="../index.html">Phổ biến</a>
+          <a href="index.html" class="active">Sức Khỏe</a>
+          <a href="../doisong/index.html">Đời Sống</a>
+          <a href="../taichinh/index.html">Tài Chính</a>
+          <a href="../hoctap/index.html">Học Tập</a>
+        </nav>
+      </div>
+    </header>
+    <main class="section"><div class="container" id="topicAppRoot"></div></main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-note">
+          iUser • Mọi phép tính chạy ngay trên thiết bị của bạn.
+        </div>
+      </div>
+    </footer>
+    <script src="../js/common.js"></script>
+    <script src="ct-suckhoe.js"></script>
+    <script>
+      (function () {
+        var root = document.getElementById("topicAppRoot");
+        if (
+          typeof iUser === "undefined" ||
+          typeof iUser.initTopicPage !== "function"
+        ) {
+          root.innerHTML =
+            '<div class="notice-box">Chưa tải được <strong>../js/common.js</strong>. Hãy kiểm tra lại nội dung file này.</div>';
+        } else if (typeof SUCKHOE_CONFIG === "undefined") {
+          root.innerHTML =
+            '<div class="notice-box">Chưa tải được <strong>suckhoe/ct-suckhoe.js</strong>. Hãy kiểm tra lại nội dung file này.</div>';
+        } else if (!root.innerHTML.trim()) {
+          iUser.initTopicPage(SUCKHOE_CONFIG);
+        }
+      })();
+    </script>
+  </body>
+</html>

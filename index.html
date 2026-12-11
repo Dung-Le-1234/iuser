@@ -1,11 +1,316 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>iUser – Công cụ tự kiểm tra số liệu cá nhân</title>
+    <meta
+      name="description"
+      content="iUser: công cụ tự kiểm tra số liệu cá nhân thiết yếu về Tài chính, Đời sống, Học tập, Sức khỏe. Nhập số thực tế, tính ngay trên thiết bị, không lưu dữ liệu."
+    />
+    <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <h1>Xin chào</h1>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Trang chủ iUser">
+          <span class="brand-logo">iU</span>
+          <span class="brand-text">
+            <span class="brand-name">iUser</span>
+            <span class="brand-tagline">Tự kiểm tra số liệu cá nhân</span>
+          </span>
+        </a>
+
+        <span class="privacy-pill">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          Không đăng nhập • Không lưu dữ liệu
+        </span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-compact">
+        <div class="container">
+          <h1>Tự kiểm tra số liệu cá nhân</h1>
+          <p class="hero-desc">
+            Chọn công cụ bên dưới, nhập số thực tế của bạn và xem kết quả ngay.
+          </p>
+
+          <div class="search-bar">
+            <label for="toolSearchInput" class="sr-only">Tìm công cụ</label>
+            <input
+              type="search"
+              id="toolSearchInput"
+              class="search-input"
+              placeholder="Tìm nhanh (lãi kép, tiền điện, trả góp, GPA, BMI...)"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <!-- Thanh điều hướng chủ đề -->
+          <nav class="topic-tabs" aria-label="Điều hướng chủ đề">
+            <a href="index.html" class="tab-btn active" aria-current="page"
+              >Phổ biến</a
+            >
+            <a href="suckhoe/index.html" class="tab-btn">Sức Khỏe</a>
+            <a href="doisong/index.html" class="tab-btn">Đời Sống</a>
+            <a href="taichinh/index.html" class="tab-btn">Tài Chính</a>
+            <a href="hoctap/index.html" class="tab-btn">Học Tập</a>
+          </nav>
+
+          <div class="list-toolbar">
+            <h2 class="section-title" id="currentTopicHeading">
+              Công cụ thiết yếu hằng ngày
+            </h2>
+          </div>
+
+          <!-- 10 Công cụ cơ bản, nhiều người cần nhất (nhấn vào mở thẳng trang tính) -->
+          <div class="tools-grid">
+            <!-- SỨC KHỎE (2) -->
+            <a
+              href="suckhoe/index.html?tool=bmi"
+              class="tool-card"
+              data-topic="suckhoe"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Sức Khỏe</span>
+                </div>
+                <h3>Chỉ số khối cơ thể (BMI)</h3>
+                <p>
+                  Kiểm tra chiều cao, cân nặng theo chuẩn WHO quốc tế và chuẩn
+                  châu Á.
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+
+            <a
+              href="suckhoe/index.html?tool=bmr-tdee"
+              class="tool-card"
+              data-topic="suckhoe"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Sức Khỏe</span>
+                </div>
+                <h3>Nhu cầu calo ngày (BMR &amp; TDEE)</h3>
+                <p>
+                  Ước tính lượng năng lượng cơ thể tiêu hao khi nghỉ ngơi và vận
+                  động.
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+
+            <!-- ĐỜI SỐNG (3) -->
+            <a
+              href="doisong/index.html?tool=tien-dien"
+              class="tool-card"
+              data-topic="doisong"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Đời Sống</span>
+                </div>
+                <h3>Tính tiền điện sinh hoạt</h3>
+                <p>
+                  Tính hóa đơn điện 6 bậc thang hoặc giá điện phòng trọ khoán tự
+                  nhập.
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+
+            <a
+              href="doisong/index.html?tool=tien-nuoc"
+              class="tool-card"
+              data-topic="doisong"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Đời Sống</span>
+                </div>
+                <h3>Tính tiền nước sinh hoạt</h3>
+                <p>
+                  Tính tiền nước theo định mức nhân khẩu và đơn giá thực tế địa
+                  phương.
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+
+            <a
+              href="doisong/index.html?tool=chia-tien-chung"
+              class="tool-card"
+              data-topic="doisong"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Đời Sống</span>
+                </div>
+                <h3>Chia tiền chung nhóm</h3>
+                <p>
+                  Nhập khoản từng người đã chi để tính tự động ai chuyển cho ai
+                  bao nhiêu.
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+
+            <!-- TÀI CHÍNH (3) -->
+            <a
+              href="taichinh/index.html?tool=lai-kep"
+              class="tool-card"
+              data-topic="taichinh"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Tài Chính</span>
+                </div>
+                <h3>Tính lãi kép tích lũy</h3>
+                <p>
+                  Xem tổng gốc và lãi tăng trưởng theo năm khi gửi tiết kiệm
+                  định kỳ.
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+
+            <a
+              href="taichinh/index.html?tool=lai-that-tra-gop"
+              class="tool-card"
+              data-topic="taichinh"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Tài Chính</span>
+                </div>
+                <h3>Tính lãi thật khi mua trả góp</h3>
+                <p>
+                  Quy đổi phí hồ sơ, bảo hiểm và tiền góp hằng tháng ra lãi suất
+                  thực (APR).
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+
+            <a
+              href="taichinh/index.html?tool=khoan-vay"
+              class="tool-card"
+              data-topic="taichinh"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Tài Chính</span>
+                </div>
+                <h3>Tính lịch trả nợ khoản vay</h3>
+                <p>
+                  So sánh tiền trả hằng tháng và tổng lãi theo dư nợ giảm dần
+                  hoặc lãi phẳng.
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+
+            <!-- HỌC TẬP (2) -->
+            <a
+              href="hoctap/index.html?tool=tinh-gpa"
+              class="tool-card"
+              data-topic="hoctap"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Học Tập</span>
+                </div>
+                <h3>Điểm trung bình tích lũy (GPA)</h3>
+                <p>
+                  Nhập điểm từng môn và số tín chỉ để tính đồng thời GPA hệ 4 và
+                  hệ 10.
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+
+            <a
+              href="hoctap/index.html?tool=gia-tri-gio-lam-them"
+              class="tool-card"
+              data-topic="hoctap"
+            >
+              <div>
+                <div class="tool-card-top">
+                  <span class="tool-category-tag">Học Tập</span>
+                </div>
+                <h3>Giá trị thực một giờ làm thêm</h3>
+                <p>
+                  Tính thu nhập ròng mỗi giờ sau khi trừ tiền xăng, ăn uống và
+                  thời gian đi lại.
+                </p>
+              </div>
+              <div class="tool-card-footer">
+                <span>Tính ngay</span>
+                <span>→</span>
+              </div>
+            </a>
+          </div>
+
+          <p id="emptySearchMessage" class="notice-box hidden">
+            Không thấy công cụ phù hợp ở mục phổ biến. Bạn hãy chọn trực tiếp
+            từng chủ đề trên thanh điều hướng để xem thêm công cụ.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div><strong>iUser</strong> — Đơn giản • Riêng tư • Đáng tin</div>
+          <nav class="footer-links" aria-label="Trang chủ đề">
+            <a href="suckhoe/index.html">Sức Khỏe</a>
+            <a href="doisong/index.html">Đời Sống</a>
+            <a href="taichinh/index.html">Tài Chính</a>
+            <a href="hoctap/index.html">Học Tập</a>
+          </nav>
+        </div>
+        <div class="footer-note">
+          Kết quả chỉ mang tính tham khảo dựa trên số liệu bạn nhập, không thay
+          thế tư vấn chuyên môn.
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/common.js"></script>
   </body>
 </html>
